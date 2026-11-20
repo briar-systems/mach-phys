@@ -71,7 +71,7 @@ Mach; the heavyweight case belongs next to it, not inside it.
 The library is pure algorithms with no OS dependencies, so it runs on every
 Mach prime target:
 
-| ISA | OS |
+| arch | sys |
 |---|---|
 | `x86_64` | linux, darwin, windows |
 | `aarch64` | linux, darwin |
@@ -92,8 +92,10 @@ src/
 
 The module tree will grow along the design above — a shared core plus
 per-dimension narrowphase and rotational-dynamics modules — as the
-SIMD-backed implementation lands. The surface stays flat: a bare `use phys;`
-resolves to `lib/phys.mach` and reaches the whole API as `phys.*`.
+SIMD-backed implementation lands. The surface stays flat: a consumer imports it
+by its source path, `use phys.lib.phys;`, which binds it as `phys` and reaches
+the whole API as `phys.vec`, `phys.body` and `phys.world`. A module can also be
+imported directly, as `use phys.world;`.
 
 ## Tests
 
