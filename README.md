@@ -71,7 +71,7 @@ Mach; the heavyweight case belongs next to it, not inside it.
 The library is pure algorithms with no OS dependencies, so it runs on every
 Mach prime target:
 
-| ISA | OS |
+| arch | sys |
 |---|---|
 | `x86_64` | linux, darwin, windows |
 | `aarch64` | linux, darwin |
@@ -92,15 +92,15 @@ src/
 
 The module tree will grow along the design above — a shared core plus
 per-dimension narrowphase and rotational-dynamics modules — as the
-SIMD-backed implementation lands. The surface stays flat: a bare `use phys;`
-resolves to `lib/phys.mach` and reaches the whole API as `phys.*`.
+SIMD-backed implementation lands. The surface stays flat: a consumer imports it
+by its source path, `use phys.lib.phys;`, which binds it as `phys` and reaches
+the whole API as `phys.vec`, `phys.body` and `phys.world`. A module can also be
+imported directly, as `use phys.world;`.
 
 ## Tests
 
 `test` blocks live beside the code they cover and are display-free, run by
-`mach test .`. CI runs the family `mach-lib` workflow on Mach 6.0.0, pinned
-in `.github/workflows/ci.yml`. It pulls the committed
-dependency pins, checks formatting, and builds and tests in the debug and
-release profiles. A pull request into `dev` runs x86_64-linux, and a pull
-request into `main` or a release tag also runs aarch64-linux, x86_64-windows,
-x86_64-darwin and aarch64-darwin.
+`mach test .`. CI pulls the committed dependency pins, checks formatting, and
+builds every target and tests on x86_64-linux. A release tag also tests on
+aarch64-linux, x86_64-windows, x86_64-darwin and aarch64-darwin before
+publishing.
